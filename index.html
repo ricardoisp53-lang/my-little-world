@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#100c25">
+  <title>My Little World ♥</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Mejoras táctiles y de lectura para celular sin tocar el resto de styles.css */
+    #game {
+      touch-action: none;
+    }
+    .touch,
+    .touch button {
+      touch-action: none;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #endScreen .panel {
+      max-height: 85dvh;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    #endScreen .letter {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      text-align: left;
+      line-height: 1.75;
+      font-size: clamp(13.5px, 3.6vw, 15px);
+      padding-right: 8px;
+    }
+    #endScreen .letter p {
+      margin: 0 0 15px;
+    }
+    #endScreen .letter p:last-child {
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header>
+    <div class="logo" style="display:flex;align-items:center;gap:10px;">
+      <img src="logo.png" alt="Logo My Little World" style="width:32px;height:32px;object-fit:contain;image-rendering:pixelated;">
+      <span>My Little World</span>
+    </div>
+    <div class="tag">Isa</div>
+  </header>
+  <main class="frame" id="gameFrame">
+    <canvas id="game" width="960" height="540" aria-label="Minijuego de amor con Isa, Connie, Niki y corazones"></canvas>
+    <div class="hud" id="hud">
+      <div class="hud-box">corazones <b id="score">0 / 5</b></div>
+      <div class="hud-box hud-right">mision<br><b id="mission">corazones</b></div>
+    </div>
+    <div class="prompt" id="prompt">Muévete con ← ↑ ↓ → o WASD</div>
+    <div class="overlay" id="startScreen">
+      <div class="panel">
+        <p>Hola Connie ♡<br>Sé que eres amante de los videojuegos,<br>así que te hice uno cortito. ♡</p>
+        <p style="font-size:12px;color:#86618b">Recoge los 5 corazones con Isa y llévaselos a Connie.<br>En el celular usa las flechas o toca el escenario para caminar.</p>
+        <button class="primary" id="startBtn">▶ COMENZAR</button>
+      </div>
+    </div>
+    <div class="overlay hidden" id="endScreen">
+      <div class="panel">
+        <div class="eyebrow" style="font-size:clamp(16px,3.2vw,23px);letter-spacing:2px;margin:10px 0 18px;color:#974d9b">✦ MISIÓN CUMPLIDA ✦</div>
+        <h1 style="color:#974d9b">My Little World</h1>
+        <div class="letter">
+          <p>Entre tantos lugares que existen, tantas historias que se escriben y tantas personas que coinciden sin llegar a conocerse, siempre me ha parecido extraordinario encontrar a alguien cuyo pequeño mundo despierta en nosotros el deseo de descubrirlo, de quedarse un ratito más y de conocer todas esas pequeñas cosas que lo hacen especial.</p>
+          <p>El tuyo, por ejemplo, tiene algo que me encanta. Está lleno de historias, ocurrencias, pensamientos y pequeñas particularidades que lo hacen tan tuyo. Quizás no siempre te detengas a reconocerlo, pero hay algo muy bonito en tu manera de ser, en cómo cuentas tus historias, en las cosas que te hacen ilusión y hasta en esos pequeños detalles que probablemente consideras comunes. No sé si alguna vez te lo he dicho de esta manera, pero hay muchas cosas de ti que me gusta conocer, y otras tantas que todavía me gustaría descubrir.</p>
+          <p>Y es que, si algo he aprendido, es que no todo lo especial necesita ser extraordinario. A veces basta una conversación que se alarga sin darnos cuenta, una canción que parece escrita para alguien en particular o una pequeña razón para sonreír en medio de un día cualquiera. Son esas cosas las que, sin hacer demasiado ruido, terminan ocupando un lugar bonito en nuestros recuerdos. Y qué bonito es descubrir que alguien puede hacer especiales hasta los momentos más sencillos.</p>
+          <p>Por eso, si pudiera pedirte algo para esta Navidad, sería que nunca pierdas la curiosidad por descubrir todo lo bonito que todavía te espera. Que conozcas lugares que te hagan sentir pequeña ante tanta belleza, que escuches canciones que parezcan contar tu propia historia, que encuentres paisajes en los que quisieras quedarte un poquito más y que nunca te falten razones para sonreír. Ojalá la vida te sorprenda tantas veces que termines enamorándote de todas las cosas bonitas que tiene para ofrecerte.</p>
+          <p>También quisiera que aprendieras a mirarte con un poquito más de cariño. Que te quieras incluso cuando no te reconozcas del todo, que no midas tu valor por tus errores y que jamás confundas tus días difíciles con lo que realmente eres. Porque eres mucho más que tus inseguridades, tus preocupaciones y esas cosas que a veces te cuesta aceptar de ti misma. Me gustaría que pudieras verte, aunque fuera por un instante, desde una mirada más amable; que descubrieras que también hay algo maravilloso en ti que merece ser cuidado, querido y celebrado.</p>
+          <p>No necesitas tenerlo todo resuelto, ni ser siempre la mejor versión de ti para merecer cosas bonitas. Las estrellas no dejan de ser especiales por las noches en las que las nubes las esconden, y las flores no pierden su belleza cuando cambia la estación. Quizás tú también mereces recordar eso de vez en cuando. Que incluso en tus días más ordinarios, cuando no encuentras demasiados motivos para sentirte especial, sigues siendo alguien que vale muchísimo la pena.</p>
+          <p>Y entre todos mis deseos, hay uno que guardaría con especial cariño: que la vida te permita descubrir lo maravillosa que puede ser cuando también aprendes a tratarte con amor. Que tengas la oportunidad de reconocerte, de sentirte orgullosa de quien eres y de encontrar en ti misma tantas razones para sonreír como las que todavía te quedan por descubrir. Que nunca te falten personas que sepan apreciar tu corazón y que, cuando lleguen días grises, recuerdes que también mereces toda la ternura que tantas veces tienes para ofrecer.</p>
+          <p>Por mi parte, solo quiero agradecerte. Por las conversaciones, las historias, las ocurrencias y por todas esas pequeñas partes de tu mundo que has compartido conmigo. Por las veces que me has hecho sonreír sin siquiera proponértelo y por esos momentos que quizás para ti fueron cotidianos, pero que yo he terminado guardando con mucho cariño. No sé si alguna vez alcanzas a imaginar lo bonito que puede ser para alguien conocer esos pequeños detalles de ti, pero espero que nunca dudes de lo mucho que los aprecio.</p>
+          <p>Entre tantos caminos, lugares y casualidades, me alegra haber coincidido contigo. No sé qué tan grande sea nuestro lugar en la historia de los demás, pero sí sé que hay personas cuya existencia hace que ciertos capítulos de nuestra propia historia sean mucho más bonitos. Y tú eres una de esas personas para mí.</p>
+          <p>Si pudiera regalarte algo más que estas palabras, sería la oportunidad de contemplar tu propio mundo con un poquito de la ilusión con la que yo he tenido la suerte de conocerlo. Quizás entonces entenderías por qué hay tantas cosas de ti que merecen ser queridas.</p>
+          <p>Que esta Navidad te encuentre rodeada de cariño, de sueños nuevos y de todas esas pequeñas maravillas que hacen que valga la pena estar aquí. Y que nunca olvides que, entre todas las cosas bonitas que todavía te quedan por descubrir, también estás tú.</p>
+          <p class="signature">Feliz Navidad, mi niña dinosaurio.<br>Merry Christmas, my little world. ♡</p>
+        </div>
+        <p style="color:#825e8f;font-size:13px">Para ti:</p>
+        <a class="song" href="https://open.spotify.com/intl-es/track/7GoTF18d6Aok36qKluoYgV?si=f8b2b915f8834952" target="_blank" rel="noopener noreferrer">Cancion</a>
+        <div style="margin-top:18px"><button class="secondary" id="againBtn">↻ VOLVER A JUGAR</button></div>
+      </div>
+    </div>
+  </main>
+  <div class="controls">
+    <div class="keys"><span>CONTROLES:</span> <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> o <kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> <span>·</span> <kbd>E</kbd> entregar corazones</div>
+  </div>
+  <div class="touch" aria-label="Controles táctiles para celular">
+    <div class="dpad" aria-label="Flechas de movimiento">
+      <button type="button" data-key="ArrowLeft" aria-label="Mover a la izquierda">◀</button>
+      <button type="button" data-key="ArrowUp" aria-label="Mover arriba">▲</button>
+      <button type="button" data-key="ArrowDown" aria-label="Mover abajo">▼</button>
+      <button type="button" data-key="ArrowRight" aria-label="Mover a la derecha">▶</button>
+    </div>
+    <button type="button" id="touchE" aria-label="Entregar los corazones a Connie">ENTREGAR<br>CORAZONES</button>
+  </div>
+  <div class="touch-help">📱 Mantén presionadas las flechas o toca un punto del paisaje.</div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
